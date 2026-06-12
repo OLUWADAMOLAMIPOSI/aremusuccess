@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aremu Success Olamiposi — Frontend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="image/favicon.png"  class="favicon">
+  </head>
+<body>
+ 
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+ 
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">AS<span>.</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Hire me</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+ 
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Available for freelance work</div>
+      <h1 class="hero-name">
+        Aremu<br>
+        Success <span class="accent">Olamiposi</span>
+      </h1>
+      <p class="hero-title" id="hero-title">Frontend Developer</p>
+      <p class="hero-bio" id="hero-bio">Bringing your vision into reality.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View my work</a>
+        <a href="#contact" class="btn-secondary">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      scroll
+    </div>
+  </section>
+ 
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="reveal">
+        <p class="section-label">About me</p>
+        <h2 class="section-title">Who I am</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p id="about-bio">Bringing your vision into reality. I'm a frontend developer who cares deeply about the details — clean code, smooth interactions, and interfaces that feel natural to use.</p>
+          <p>I work with modern tools and love the challenge of turning a design or idea into something real and functional on the web.</p>
+          <br>
+          <a href="mailto:successweb49@gmail.com" class="btn-primary" style="display:inline-block; font-size:0.9rem;">Email me</a>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat-card">
+            <div class="stat-num" id="projects-count">2+</div>
+            <div class="stat-label">Projects completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">7+</div>
+            <div class="stat-label">Technologies mastered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Commitment to quality</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">0</div>
+            <div class="stat-label">Missed deadlines</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-inner">
+      <div class="reveal">
+        <p class="section-label">What I use</p>
+        <h2 class="section-title">Skills & tools</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-grid reveal" id="skills-grid">
+        <!-- populated from Supabase -->
+      </div>
+    </div>
+  </section>
+ 
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-inner">
+      <div class="reveal">
+        <p class="section-label">My work</p>
+        <h2 class="section-title">Projects</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="projects-grid" id="projects-grid">
+        <div class="projects-empty">Loading projects...</div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="reveal">
+        <p class="section-label">Get in touch</p>
+        <h2 class="section-title">Let's work together</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="contact-intro">Have a project in mind or want to collaborate? I'm open to freelance work and exciting opportunities. Send me a message and I'll get back to you.</p>
+          <div class="contact-links">
+            <a href="mailto:successweb49@gmail.com" class="contact-link">
+              <div class="contact-link-icon">✉</div>
+              successweb49@gmail.com
+            </a>
+            <a href="https://github.com/OLUWADAMOLAMIPOSI" target="_blank" class="contact-link">
+              <div class="contact-link-icon">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.929.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.216.69.825.57C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </div>
+              github.com/OLUWADAMOLAMIPOSI
+            </a>
+            <a href="https://www.linkedin.com/in/aremu-success-4b52612b4" target="_blank" class="contact-link">
+              <div class="contact-link-icon">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </div>
+              LinkedIn profile
+            </a>
+          </div>
+        </div>
+        <div class="reveal">
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label for="cf-name">Your name</label>
+              <input type="text" id="cf-name" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="cf-email">Your email</label>
+              <input type="email" id="cf-email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="cf-msg">Message</label>
+              <textarea id="cf-msg" placeholder="Tell me about your project..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit" id="form-btn">Send message</button>
+            <p class="form-msg" id="form-msg"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <footer>
+    <p>Built by <span>Aremu Success Olamiposi</span> — &copy; <span id="year"></span></p>
+  </footer>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://rnceebluohafflzpzijm.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJuY2VlYmx1b2hhZmZsenB6aWptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4OTA0MjIsImV4cCI6MjA5NDQ2NjQyMn0.QVAhHSfMd3i3aGsvPpYhOqE5d8TaZ-g9oGKWqf77V8w';
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+ 
+    // cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animateCursor() {
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+    document.querySelectorAll('a, button, .project-card, .skill-tag').forEach(el => {
+      el.addEventListener('mouseenter', () => { ring.style.width = '56px'; ring.style.height = '56px'; });
+      el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; });
+    });
+ 
+    // mobile nav
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+ 
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+ 
+    // scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+ 
+    // load profile
+    async function loadProfile() {
+      const { data } = await sb.from('profile').select('*').eq('id', 1).single();
+      if (!data) return;
+      if (data.bio) {
+        document.getElementById('hero-bio').textContent = data.bio;
+        document.getElementById('about-bio').textContent = data.bio + ' I\'m a frontend developer who cares deeply about the details — clean code, smooth interactions, and interfaces that feel natural to use.';
+      }
+      if (data.title) document.getElementById('hero-title').textContent = data.title;
+      if (data.skills && data.skills.length) {
+        const grid = document.getElementById('skills-grid');
+        grid.innerHTML = data.skills.map(s => `<div class="skill-tag">${s}</div>`).join('');
+      }
+    }
+ 
+    // load projects
+    async function loadProjects() {
+      const grid = document.getElementById('projects-grid');
+      const { data, error } = await sb.from('projects').select('*').order('display_order', { ascending: true });
+      if (error || !data || data.length === 0) {
+        grid.innerHTML = '<div class="projects-empty">No projects yet — check back soon.</div>';
+        return;
+      }
+      document.getElementById('projects-count').textContent = data.length + '+';
+      grid.innerHTML = data.map(p => {
+        const initials = p.title.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 3);
+        const imageHtml = p.image_url
+          ? `<img src="${p.image_url}" alt="${p.title}" />`
+          : `<div class="project-image-placeholder">${initials}</div>`;
+        const tags = (p.tags || []).map(t => `<span class="project-tag">${t}</span>`).join('');
+        const liveBtn = p.live_url ? `<a href="${p.live_url}" target="_blank" class="project-link live">Live site ↗</a>` : '';
+        const ghBtn = p.github_url ? `<a href="${p.github_url}" target="_blank" class="project-link github">GitHub</a>` : '';
+        const badge = p.featured ? '<div class="featured-badge">Featured</div>' : '';
+        return `
+          <div class="project-card ${p.featured ? 'featured' : ''}">
+            ${badge}
+            <div class="project-image">${imageHtml}</div>
+            <div class="project-body">
+              <h3 class="project-title">${p.title}</h3>
+              <p class="project-desc">${p.description || ''}</p>
+              <div class="project-tags">${tags}</div>
+              <div class="project-links">${liveBtn}${ghBtn}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+ 
+    // contact form — opens mail client
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('cf-name').value;
+      const email = document.getElementById('cf-email').value;
+      const msg = document.getElementById('cf-msg').value;
+      const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`);
+      window.location.href = `mailto:successweb49@gmail.com?subject=${subject}&body=${body}`;
+      document.getElementById('form-msg').textContent = 'Opening your mail client...';
+      document.getElementById('form-msg').className = 'form-msg success';
+    });
+ 
+    loadProfile();
+    loadProjects();
+  </script>
+</body>
+</html>

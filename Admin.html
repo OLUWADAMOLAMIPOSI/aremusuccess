@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Aremu Success Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="image/favicon.png"  class="favicon">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #1a1a24;
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(139,92,246,0.4);
+      --purple: #8b5cf6;
+      --purple-light: #a78bfa;
+      --purple-dim: rgba(139,92,246,0.12);
+      --text: #f1f0f5;
+      --text-muted: #9490a8;
+      --text-dim: #5a5670;
+      --red: #f87171;
+      --red-dim: rgba(248,113,113,0.12);
+      --green: #4ade80;
+      --green-dim: rgba(74,222,128,0.12);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* login screen */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+    .login-logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+    .login-logo span { color: var(--purple); }
+    .login-sub { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem; }
+    .login-error {
+      background: var(--red-dim);
+      border: 1px solid rgba(248,113,113,0.25);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      color: var(--red);
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    /* dashboard */
+    #dashboard { display: none; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .topbar-logo span { color: var(--purple); }
+    .topbar-right { display: flex; align-items: center; gap: 1rem; }
+    .topbar-user { font-size: 0.8rem; color: var(--text-dim); }
+
+    .main { max-width: 1000px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.25rem;
+    }
+    .page-sub { color: var(--text-dim); font-size: 0.875rem; margin-bottom: 2.5rem; }
+
+    /* tabs */
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .tab {
+      padding: 0.65rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab.active { color: var(--purple-light); border-color: var(--purple); }
+    .tab:hover:not(.active) { color: var(--text-muted); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* form card */
+    .form-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .form-card-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--border-hover); }
+    .form-group textarea { height: 100px; resize: none; }
+    .form-group .hint { font-size: 0.75rem; color: var(--text-dim); }
+    .form-check { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
+    .form-check input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--purple); cursor: pointer; }
+    .form-check label { font-size: 0.875rem; color: var(--text-muted); cursor: pointer; }
+    .form-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .toast {
+      font-size: 0.825rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      display: none;
+    }
+    .toast.success { background: var(--green-dim); color: var(--green); display: inline-block; }
+    .toast.error { background: var(--red-dim); color: var(--red); display: inline-block; }
+
+    /* project list */
+    .project-list { display: flex; flex-direction: column; gap: 1rem; }
+    .project-item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color 0.2s;
+    }
+    .project-item:hover { border-color: rgba(139,92,246,0.2); }
+    .project-item-info { flex: 1; }
+    .project-item-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .project-item-desc { font-size: 0.8rem; color: var(--text-dim); }
+    .project-item-tags { display: flex; gap: 0.4rem; margin-top: 0.4rem; flex-wrap: wrap; }
+    .project-item-tag {
+      padding: 0.15rem 0.5rem;
+      background: var(--purple-dim);
+      border-radius: 4px;
+      font-size: 0.7rem;
+      color: var(--purple-light);
+    }
+    .project-item-featured {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      background: var(--purple-dim);
+      border: 1px solid rgba(139,92,246,0.25);
+      border-radius: 100px;
+      color: var(--purple-light);
+    }
+    .project-item-actions { display: flex; gap: 0.5rem; }
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-dim);
+      background: var(--bg2);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* buttons */
+    .btn {
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-body);
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .btn-outline:hover { border-color: var(--border-hover); color: var(--purple-light); }
+    .btn-danger { background: var(--red-dim); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
+    .btn-danger:hover { background: rgba(248,113,113,0.2); }
+    .btn-sm { padding: 0.4rem 0.85rem; font-size: 0.8rem; }
+    .btn-logout {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      padding: 0.45rem 1rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-logout:hover { border-color: var(--red); color: var(--red); }
+
+    /* profile tab */
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    @media (max-width: 640px) {
+      .form-row, .profile-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 1rem; }
+      .main { padding: 1.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-screen">
+    <div class="login-box">
+      <div class="login-logo">AS<span>.</span> Admin</div>
+      <div class="login-sub">Sign in to manage your portfolio</div>
+      <div class="login-error" id="login-error">Incorrect email or password.</div>
+      <div class="form-group">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" placeholder="successweb49@gmail.com" />
+      </div>
+      <div class="form-group">
+        <label for="login-pass">Password</label>
+        <input type="password" id="login-pass" placeholder="Your password" />
+      </div>
+      <button class="btn btn-purple" style="width:100%; margin-top:0.5rem;" id="login-btn" onclick="doLogin()">Sign in</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard">
+    <div class="topbar">
+      <div class="topbar-logo">AS<span>.</span> Admin</div>
+      <div class="topbar-right">
+        <a href="index.html" target="_blank" class="btn btn-outline btn-sm">View site</a>
+        <button class="btn-logout" onclick="doLogout()">Log out</button>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="page-title">Dashboard</div>
+      <div class="page-sub">Add, edit, or remove projects. Changes show live on your portfolio.</div>
+
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab('projects')">Projects</div>
+        <div class="tab" onclick="switchTab('add')">Add project</div>
+        <div class="tab" onclick="switchTab('profile')">Profile</div>
+      </div>
+
+      <!-- PROJECTS TAB -->
+      <div class="tab-content active" id="tab-projects">
+        <div class="project-list" id="admin-project-list">
+          <div class="empty-state">Loading your projects...</div>
+        </div>
+      </div>
+
+      <!-- ADD / EDIT TAB -->
+      <div class="tab-content" id="tab-add">
+        <div class="form-card">
+          <div class="form-card-title" id="form-mode-label">Add a new project</div>
+          <input type="hidden" id="edit-id" />
+          <div class="form-row">
+            <div class="form-group">
+              <label>Project title *</label>
+              <input type="text" id="p-title" placeholder="My Awesome Project" />
+            </div>
+            <div class="form-group">
+              <label>Tags <span style="color:var(--text-dim)">(comma separated)</span></label>
+              <input type="text" id="p-tags" placeholder="React, Tailwind, Node.js" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="p-desc" placeholder="What does this project do?"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Live URL</label>
+              <input type="url" id="p-live" placeholder="https://yourproject.netlify.app" />
+            </div>
+            <div class="form-group">
+              <label>GitHub URL</label>
+              <input type="url" id="p-github" placeholder="https://github.com/you/repo" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Image URL <span style="color:var(--text-dim)">(optional — paste a direct image link)</span></label>
+            <input type="url" id="p-image" placeholder="https://i.imgur.com/yourimage.png" />
+            <span class="hint">Tip: upload to imgur.com and paste the direct link here</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Display order <span style="color:var(--text-dim)">(lower = first)</span></label>
+              <input type="number" id="p-order" placeholder="1" min="1" />
+            </div>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" id="p-featured" />
+            <label for="p-featured">Mark as featured (shows a badge and appears first)</label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-purple" id="save-btn" onclick="saveProject()">Save project</button>
+            <button class="btn btn-outline" id="cancel-edit-btn" style="display:none" onclick="cancelEdit()">Cancel edit</button>
+            <span class="toast" id="save-toast"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE TAB -->
+      <div class="tab-content" id="tab-profile">
+        <div class="form-card">
+          <div class="form-card-title">Your profile info</div>
+          <div class="profile-grid">
+            <div class="form-group">
+              <label>Full name</label>
+              <input type="text" id="pr-name" />
+            </div>
+            <div class="form-group">
+              <label>Job title</label>
+              <input type="text" id="pr-title" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Bio</label>
+            <textarea id="pr-bio"></textarea>
+          </div>
+          <div class="profile-grid">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="pr-email" />
+            </div>
+            <div class="form-group">
+              <label>GitHub URL</label>
+              <input type="url" id="pr-github" />
+            </div>
+            <div class="form-group">
+              <label>LinkedIn URL</label>
+              <input type="url" id="pr-linkedin" />
+            </div>
+            <div class="form-group">
+              <label>Twitter URL</label>
+              <input type="url" id="pr-twitter" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Skills <span style="color:var(--text-dim)">(comma separated)</span></label>
+            <input type="text" id="pr-skills" placeholder="HTML, CSS, React, Node.js" />
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-purple" onclick="saveProfile()">Save profile</button>
+            <span class="toast" id="profile-toast"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://rnceebluohafflzpzijm.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJuY2VlYmx1b2hhZmZsenB6aWptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4OTA0MjIsImV4cCI6MjA5NDQ2NjQyMn0.QVAhHSfMd3i3aGsvPpYhOqE5d8TaZ-g9oGKWqf77V8w';
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // check existing session
+    sb.auth.getSession().then(({ data }) => {
+      if (data.session) showDashboard();
+    });
+
+    async function doLogin() {
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-pass').value;
+      const btn = document.getElementById('login-btn');
+      const err = document.getElementById('login-error');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      err.style.display = 'none';
+      const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+      if (error) {
+        err.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Sign in';
+      } else {
+        showDashboard();
+      }
+    }
+
+    async function doLogout() {
+      await sb.auth.signOut();
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+    }
+
+    function showDashboard() {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      loadAdminProjects();
+      loadProfileForm();
+    }
+
+    // enter key on login
+    document.getElementById('login-pass').addEventListener('keydown', e => {
+      if (e.key === 'Enter') doLogin();
+    });
+
+    // tabs
+    function switchTab(name) {
+      document.querySelectorAll('.tab').forEach((t, i) => {
+        const names = ['projects', 'add', 'profile'];
+        t.classList.toggle('active', names[i] === name);
+      });
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+    }
+
+    // load projects in admin
+    async function loadAdminProjects() {
+      const list = document.getElementById('admin-project-list');
+      const { data } = await sb.from('projects').select('*').order('display_order', { ascending: true });
+      if (!data || data.length === 0) {
+        list.innerHTML = '<div class="empty-state">No projects yet. Click "Add project" to get started.</div>';
+        return;
+      }
+      list.innerHTML = data.map(p => `
+        <div class="project-item">
+          <div class="project-item-info">
+            <div class="project-item-title">${p.title} ${p.featured ? '<span class="project-item-featured">Featured</span>' : ''}</div>
+            <div class="project-item-desc">${p.description || 'No description'}</div>
+            <div class="project-item-tags">${(p.tags || []).map(t => `<span class="project-item-tag">${t}</span>`).join('')}</div>
+          </div>
+          <div class="project-item-actions">
+            <button class="btn btn-outline btn-sm" onclick="editProject('${p.id}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteProject('${p.id}', '${p.title}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // save project (add or update)
+    async function saveProject() {
+      const id = document.getElementById('edit-id').value;
+      const title = document.getElementById('p-title').value.trim();
+      if (!title) { showToast('save-toast', 'Title is required.', 'error'); return; }
+
+      const tagsRaw = document.getElementById('p-tags').value;
+      const tags = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [];
+      const payload = {
+        title,
+        description: document.getElementById('p-desc').value.trim(),
+        tags,
+        live_url: document.getElementById('p-live').value.trim() || null,
+        github_url: document.getElementById('p-github').value.trim() || null,
+        image_url: document.getElementById('p-image').value.trim() || null,
+        display_order: parseInt(document.getElementById('p-order').value) || 99,
+        featured: document.getElementById('p-featured').checked,
+      };
+
+      const btn = document.getElementById('save-btn');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      let error;
+      if (id) {
+        ({ error } = await sb.from('projects').update(payload).eq('id', id));
+      } else {
+        ({ error } = await sb.from('projects').insert(payload));
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Save project';
+
+      if (error) {
+        showToast('save-toast', 'Error saving. Try again.', 'error');
+      } else {
+        showToast('save-toast', id ? 'Project updated.' : 'Project added.', 'success');
+        clearProjectForm();
+        loadAdminProjects();
+        setTimeout(() => switchTab('projects'), 800);
+      }
+    }
+
+    // edit — populate form
+    async function editProject(id) {
+      const { data } = await sb.from('projects').select('*').eq('id', id).single();
+      if (!data) return;
+      document.getElementById('edit-id').value = data.id;
+      document.getElementById('p-title').value = data.title || '';
+      document.getElementById('p-desc').value = data.description || '';
+      document.getElementById('p-tags').value = (data.tags || []).join(', ');
+      document.getElementById('p-live').value = data.live_url || '';
+      document.getElementById('p-github').value = data.github_url || '';
+      document.getElementById('p-image').value = data.image_url || '';
+      document.getElementById('p-order').value = data.display_order || '';
+      document.getElementById('p-featured').checked = data.featured || false;
+      document.getElementById('form-mode-label').textContent = 'Editing: ' + data.title;
+      document.getElementById('cancel-edit-btn').style.display = 'inline-flex';
+      switchTab('add');
+    }
+
+    function cancelEdit() {
+      clearProjectForm();
+      switchTab('projects');
+    }
+
+    function clearProjectForm() {
+      ['edit-id','p-title','p-desc','p-tags','p-live','p-github','p-image','p-order'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('p-featured').checked = false;
+      document.getElementById('form-mode-label').textContent = 'Add a new project';
+      document.getElementById('cancel-edit-btn').style.display = 'none';
+    }
+
+    async function deleteProject(id, title) {
+      if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
+      await sb.from('projects').delete().eq('id', id);
+      loadAdminProjects();
+    }
+
+    // profile
+    async function loadProfileForm() {
+      const { data } = await sb.from('profile').select('*').eq('id', 1).single();
+      if (!data) return;
+      document.getElementById('pr-name').value = data.name || '';
+      document.getElementById('pr-title').value = data.title || '';
+      document.getElementById('pr-bio').value = data.bio || '';
+      document.getElementById('pr-email').value = data.email || '';
+      document.getElementById('pr-github').value = data.github_url || '';
+      document.getElementById('pr-linkedin').value = data.linkedin_url || '';
+      document.getElementById('pr-twitter').value = data.twitter_url || '';
+      document.getElementById('pr-skills').value = (data.skills || []).join(', ');
+    }
+
+    async function saveProfile() {
+      const skillsRaw = document.getElementById('pr-skills').value;
+      const skills = skillsRaw ? skillsRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+      const payload = {
+        name: document.getElementById('pr-name').value.trim(),
+        title: document.getElementById('pr-title').value.trim(),
+        bio: document.getElementById('pr-bio').value.trim(),
+        email: document.getElementById('pr-email').value.trim(),
+        github_url: document.getElementById('pr-github').value.trim() || null,
+        linkedin_url: document.getElementById('pr-linkedin').value.trim() || null,
+        twitter_url: document.getElementById('pr-twitter').value.trim() || null,
+        skills,
+        updated_at: new Date().toISOString(),
+      };
+      const { error } = await sb.from('profile').update(payload).eq('id', 1);
+      if (error) {
+        showToast('profile-toast', 'Error saving profile.', 'error');
+      } else {
+        showToast('profile-toast', 'Profile saved.', 'success');
+      }
+    }
+
+    function showToast(id, msg, type) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = 'toast ' + type;
+      setTimeout(() => { el.className = 'toast'; }, 3500);
+    }
+  </script>
+</body>
+</html>
