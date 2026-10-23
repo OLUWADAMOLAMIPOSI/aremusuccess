@@ -5,40 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin — Aremu Success Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="image/favicon.png"  class="favicon">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="image/favicon.png" class="favicon">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #0a0a0f;
-      --bg2: #111118;
-      --bg3: #1a1a24;
-      --border: rgba(255,255,255,0.07);
-      --border-hover: rgba(139,92,246,0.4);
-      --purple: #8b5cf6;
-      --purple-light: #a78bfa;
-      --purple-dim: rgba(139,92,246,0.12);
-      --text: #f1f0f5;
-      --text-muted: #9490a8;
-      --text-dim: #5a5670;
-      --red: #f87171;
-      --red-dim: rgba(248,113,113,0.12);
-      --green: #4ade80;
-      --green-dim: rgba(74,222,128,0.12);
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body: 'Inter', sans-serif;
+      --bg: #020807;
+      --card: #08130f;
+      --card-2: #0d1f1b;
+      --border: rgba(94, 200, 185, 0.14);
+      --border-strong: rgba(94, 200, 185, 0.3);
+      --text: #e6f2ef;
+      --text-muted: #8fb0aa;
+      --text-dim: #5b7a74;
+      --btn: #0f3d37;
+      --btn-hover: #145048;
+      --font: 'Poppins', sans-serif;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(800px 450px at 85% -10%, rgba(47, 181, 163, 0.09), transparent 60%);
+      pointer-events: none;
     }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font-body);
-      font-size: 15px;
+      font-family: var(--font);
+      font-size: 14px;
       line-height: 1.6;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* login screen */
+    /* login */
     #login-screen {
       min-height: 100vh;
       display: flex;
@@ -49,27 +53,21 @@
     .login-box {
       width: 100%;
       max-width: 400px;
-      background: var(--bg2);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.5rem;
+      border-radius: 14px;
+      padding: 2.25rem;
     }
-    .login-logo {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.25rem;
-    }
-    .login-logo span { color: var(--purple); }
-    .login-sub { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem; }
+    .login-logo { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .login-logo span { color: var(--text-muted); }
+    .login-sub { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 1.75rem; }
     .login-error {
-      background: var(--red-dim);
-      border: 1px solid rgba(248,113,113,0.25);
+      background: var(--card-2);
+      border: 1px solid var(--border-strong);
       border-radius: 8px;
-      padding: 0.75rem 1rem;
-      font-size: 0.85rem;
-      color: var(--red);
+      padding: 0.7rem 1rem;
+      font-size: 0.82rem;
+      color: #cfa9a9;
       margin-bottom: 1rem;
       display: none;
     }
@@ -80,38 +78,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 1rem 2rem;
-      background: var(--bg2);
+      padding: 0.9rem 2rem;
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 10;
     }
-    .topbar-logo {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
-    }
-    .topbar-logo span { color: var(--purple); }
-    .topbar-right { display: flex; align-items: center; gap: 1rem; }
-    .topbar-user { font-size: 0.8rem; color: var(--text-dim); }
+    .topbar-logo { font-weight: 600; font-size: 1rem; }
+    .topbar-logo span { color: var(--text-muted); }
+    .topbar-right { display: flex; align-items: center; gap: 0.75rem; }
 
     .main { max-width: 1000px; margin: 0 auto; padding: 2.5rem 2rem; }
-    .page-title {
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 0.25rem;
-    }
-    .page-sub { color: var(--text-dim); font-size: 0.875rem; margin-bottom: 2.5rem; }
+    .page-title { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 0.25rem; }
+    .page-sub { color: var(--text-dim); font-size: 0.85rem; margin-bottom: 2rem; }
 
     /* tabs */
-    .tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .tabs { display: flex; gap: 0.25rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
     .tab {
       padding: 0.65rem 1.25rem;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--text-dim);
       cursor: pointer;
@@ -119,7 +105,7 @@
       margin-bottom: -1px;
       transition: color 0.2s, border-color 0.2s;
     }
-    .tab.active { color: var(--purple-light); border-color: var(--purple); }
+    .tab.active { color: var(--text); border-color: var(--text-muted); }
     .tab:hover:not(.active) { color: var(--text-muted); }
 
     .tab-content { display: none; }
@@ -127,144 +113,158 @@
 
     /* form card */
     .form-card {
-      background: var(--bg2);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
+      border-radius: 14px;
+      padding: 1.75rem;
       margin-bottom: 2rem;
     }
-    .form-card-title {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 1.5rem;
-    }
+    .form-card-title { font-size: 1rem; font-weight: 600; margin-bottom: 1.5rem; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
-    .form-group label { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+    .form-group label { font-size: 0.8rem; color: var(--text-muted); }
     .form-group input,
     .form-group textarea,
     .form-group select {
-      background: var(--bg3);
+      background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.7rem 0.9rem;
       color: var(--text);
-      font-family: var(--font-body);
-      font-size: 0.9rem;
+      font-family: var(--font);
+      font-size: 0.88rem;
       outline: none;
       transition: border-color 0.2s;
       width: 100%;
     }
     .form-group input:focus,
-    .form-group textarea:focus { border-color: var(--border-hover); }
+    .form-group textarea:focus { border-color: var(--border-strong); }
     .form-group textarea { height: 100px; resize: none; }
     .form-group .hint { font-size: 0.75rem; color: var(--text-dim); }
     .form-check { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
-    .form-check input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--purple); cursor: pointer; }
-    .form-check label { font-size: 0.875rem; color: var(--text-muted); cursor: pointer; }
+    .form-check input[type=checkbox] { width: 16px; height: 16px; accent-color: #2fb5a3; cursor: pointer; }
+    .form-check label { font-size: 0.85rem; color: var(--text-muted); cursor: pointer; }
     .form-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
     .toast {
-      font-size: 0.825rem;
-      padding: 0.5rem 0.9rem;
+      font-size: 0.8rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 6px;
+      background: var(--card-2);
+      border: 1px solid var(--border-strong);
       display: none;
     }
-    .toast.success { background: var(--green-dim); color: var(--green); display: inline-block; }
-    .toast.error { background: var(--red-dim); color: var(--red); display: inline-block; }
+    .toast.success { color: #b9c9b9; display: inline-block; }
+    .toast.error { color: #cfa9a9; display: inline-block; }
+
+    /* image upload */
+    .form-group input[type=file] { padding: 0.5rem 0.7rem; cursor: pointer; color: var(--text-muted); }
+    .form-group input[type=file]::file-selector-button {
+      margin-right: 0.8rem;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--btn);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .form-group input[type=file]::file-selector-button:hover { background: var(--btn-hover); }
+    .image-preview { display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem; padding: 0.6rem; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; }
+    .image-preview img { width: 96px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
 
     /* project list */
-    .project-list { display: flex; flex-direction: column; gap: 1rem; }
+    .project-list { display: flex; flex-direction: column; gap: 0.85rem; }
     .project-item {
-      background: var(--bg2);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.25rem 1.5rem;
+      padding: 1.15rem 1.35rem;
       display: flex;
       align-items: center;
       gap: 1rem;
       transition: border-color 0.2s;
     }
-    .project-item:hover { border-color: rgba(139,92,246,0.2); }
-    .project-item-info { flex: 1; }
-    .project-item-title {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text);
-      margin-bottom: 0.2rem;
-    }
+    .project-item:hover { border-color: var(--border-strong); }
+    .project-item-info { flex: 1; min-width: 0; }
+    .project-item-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
     .project-item-desc { font-size: 0.8rem; color: var(--text-dim); }
-    .project-item-tags { display: flex; gap: 0.4rem; margin-top: 0.4rem; flex-wrap: wrap; }
+    .project-item-tags { display: flex; gap: 0.4rem; margin-top: 0.5rem; flex-wrap: wrap; }
     .project-item-tag {
-      padding: 0.15rem 0.5rem;
-      background: var(--purple-dim);
-      border-radius: 4px;
+      padding: 0.1rem 0.55rem;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
       font-size: 0.7rem;
-      color: var(--purple-light);
+      color: var(--text-muted);
     }
     .project-item-featured {
-      font-size: 0.7rem;
-      padding: 0.2rem 0.6rem;
-      background: var(--purple-dim);
-      border: 1px solid rgba(139,92,246,0.25);
+      font-size: 0.68rem;
+      padding: 0.1rem 0.6rem;
+      margin-left: 0.4rem;
+      background: var(--btn);
+      border: 1px solid var(--border-strong);
       border-radius: 100px;
-      color: var(--purple-light);
+      color: var(--text);
+      font-weight: 400;
     }
     .project-item-actions { display: flex; gap: 0.5rem; }
     .empty-state {
       text-align: center;
       padding: 3rem;
       color: var(--text-dim);
-      background: var(--bg2);
+      background: var(--card);
       border: 1px dashed var(--border);
       border-radius: 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    /* buttons */
+    /* buttons: all grey, no contrast colors */
     .btn {
-      padding: 0.65rem 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.25rem;
       border-radius: 8px;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
-      border: none;
-      font-family: var(--font-body);
-      transition: opacity 0.2s, transform 0.15s;
+      font-family: var(--font);
+      border: 1px solid var(--border-strong);
+      background: var(--btn);
+      color: var(--text);
+      text-decoration: none;
+      transition: background 0.2s;
     }
-    .btn:hover { opacity: 0.85; transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-    .btn-purple { background: var(--purple); color: #fff; }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-    .btn-outline:hover { border-color: var(--border-hover); color: var(--purple-light); }
-    .btn-danger { background: var(--red-dim); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
-    .btn-danger:hover { background: rgba(248,113,113,0.2); }
-    .btn-sm { padding: 0.4rem 0.85rem; font-size: 0.8rem; }
+    .btn:hover { background: var(--btn-hover); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-purple { background: var(--btn); }
+    .btn-outline { background: transparent; color: var(--text-muted); }
+    .btn-outline:hover { background: var(--card-2); color: var(--text); }
+    .btn-danger { background: transparent; color: var(--text-muted); }
+    .btn-danger:hover { background: var(--card-2); color: var(--text); border-color: rgba(94, 200, 185, 0.5); }
+    .btn-sm { padding: 0.35rem 0.85rem; font-size: 0.78rem; }
     .btn-logout {
       background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      padding: 0.45rem 1rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 0.78rem;
       cursor: pointer;
-      transition: border-color 0.2s, color 0.2s;
+      transition: background 0.2s, color 0.2s;
     }
-    .btn-logout:hover { border-color: var(--red); color: var(--red); }
+    .btn-logout:hover { background: var(--card-2); color: var(--text); }
 
-    /* profile tab */
     .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 
     @media (max-width: 640px) {
       .form-row, .profile-grid { grid-template-columns: 1fr; }
-      .topbar { padding: 1rem; }
+      .topbar { padding: 0.9rem 1rem; }
       .main { padding: 1.5rem 1rem; }
+      .project-item { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -345,9 +345,14 @@
             </div>
           </div>
           <div class="form-group">
-            <label>Image URL <span style="color:var(--text-dim)">(optional — paste a direct image link)</span></label>
-            <input type="url" id="p-image" placeholder="https://i.imgur.com/yourimage.png" />
-            <span class="hint">Tip: upload to imgur.com and paste the direct link here</span>
+            <label>Project image <span style="color:var(--text-dim)">(optional)</span></label>
+            <input type="hidden" id="p-image" />
+            <input type="file" id="p-image-file" accept="image/png,image/jpeg,image/webp,image/gif" />
+            <div class="image-preview" id="image-preview" style="display:none">
+              <img id="image-preview-img" alt="Project image preview" />
+              <button type="button" class="btn btn-outline btn-sm" onclick="removeImage()">Remove image</button>
+            </div>
+            <span class="hint" id="image-hint">PNG, JPG, WebP or GIF, up to 5 MB</span>
           </div>
           <div class="form-row">
             <div class="form-group">
@@ -423,6 +428,12 @@
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJuY2VlYmx1b2hhZmZsenB6aWptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4OTA0MjIsImV4cCI6MjA5NDQ2NjQyMn0.QVAhHSfMd3i3aGsvPpYhOqE5d8TaZ-g9oGKWqf77V8w';
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    function esc(value) {
+      const d = document.createElement('div');
+      d.textContent = value == null ? '' : String(value);
+      return d.innerHTML.replace(/"/g, '&quot;');
+    }
+
     // check existing session
     sb.auth.getSession().then(({ data }) => {
       if (data.session) showDashboard();
@@ -442,6 +453,8 @@
         btn.disabled = false;
         btn.textContent = 'Sign in';
       } else {
+        btn.disabled = false;
+        btn.textContent = 'Sign in';
         showDashboard();
       }
     }
@@ -485,20 +498,95 @@
       list.innerHTML = data.map(p => `
         <div class="project-item">
           <div class="project-item-info">
-            <div class="project-item-title">${p.title} ${p.featured ? '<span class="project-item-featured">Featured</span>' : ''}</div>
-            <div class="project-item-desc">${p.description || 'No description'}</div>
-            <div class="project-item-tags">${(p.tags || []).map(t => `<span class="project-item-tag">${t}</span>`).join('')}</div>
+            <div class="project-item-title">${esc(p.title)} ${p.featured ? '<span class="project-item-featured">Featured</span>' : ''}</div>
+            <div class="project-item-desc">${esc(p.description) || 'No description'}</div>
+            <div class="project-item-tags">${(p.tags || []).map(t => `<span class="project-item-tag">${esc(t)}</span>`).join('')}</div>
           </div>
           <div class="project-item-actions">
-            <button class="btn btn-outline btn-sm" onclick="editProject('${p.id}')">Edit</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteProject('${p.id}', '${p.title}')">Delete</button>
+            <button class="btn btn-outline btn-sm" data-edit="${esc(p.id)}">Edit</button>
+            <button class="btn btn-danger btn-sm" data-delete="${esc(p.id)}" data-title="${esc(p.title)}">Delete</button>
           </div>
         </div>
       `).join('');
     }
 
+    // handle edit / delete clicks (avoids quote problems in titles)
+    document.getElementById('admin-project-list').addEventListener('click', e => {
+      const editBtn = e.target.closest('[data-edit]');
+      const delBtn = e.target.closest('[data-delete]');
+      if (editBtn) editProject(editBtn.dataset.edit);
+      if (delBtn) deleteProject(delBtn.dataset.delete, delBtn.dataset.title);
+    });
+
+    // image upload to Supabase Storage
+    const BUCKET = 'project-images';
+    const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+    let uploading = false;
+
+    function updatePreview(url) {
+      const box = document.getElementById('image-preview');
+      const img = document.getElementById('image-preview-img');
+      if (url) {
+        img.src = url;
+        box.style.display = 'flex';
+      } else {
+        img.removeAttribute('src');
+        box.style.display = 'none';
+      }
+    }
+
+    function removeImage() {
+      document.getElementById('p-image').value = '';
+      document.getElementById('p-image-file').value = '';
+      updatePreview('');
+    }
+
+    document.getElementById('p-image-file').addEventListener('change', async e => {
+      const input = e.target;
+      const file = input.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('save-toast', 'Please choose an image file.', 'error');
+        input.value = '';
+        return;
+      }
+      if (file.size > MAX_IMAGE_SIZE) {
+        showToast('save-toast', 'Image is larger than 5 MB.', 'error');
+        input.value = '';
+        return;
+      }
+      const hint = document.getElementById('image-hint');
+      const saveBtn = document.getElementById('save-btn');
+      uploading = true;
+      saveBtn.disabled = true;
+      hint.textContent = 'Uploading image...';
+
+      const ext = (file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '') || 'png';
+      const path = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+      const { error } = await sb.storage.from(BUCKET).upload(path, file, {
+        cacheControl: '3600',
+        upsert: false,
+        contentType: file.type,
+      });
+
+      uploading = false;
+      saveBtn.disabled = false;
+      input.value = '';
+
+      if (error) {
+        hint.textContent = 'PNG, JPG, WebP or GIF, up to 5 MB';
+        showToast('save-toast', 'Upload failed: ' + error.message, 'error');
+        return;
+      }
+      const { data } = sb.storage.from(BUCKET).getPublicUrl(path);
+      document.getElementById('p-image').value = data.publicUrl;
+      updatePreview(data.publicUrl);
+      hint.textContent = 'Image uploaded. Click Save project to keep it.';
+    });
+
     // save project (add or update)
     async function saveProject() {
+      if (uploading) { showToast('save-toast', 'Wait for the image to finish uploading.', 'error'); return; }
       const id = document.getElementById('edit-id').value;
       const title = document.getElementById('p-title').value.trim();
       if (!title) { showToast('save-toast', 'Title is required.', 'error'); return; }
@@ -551,6 +639,7 @@
       document.getElementById('p-live').value = data.live_url || '';
       document.getElementById('p-github').value = data.github_url || '';
       document.getElementById('p-image').value = data.image_url || '';
+      updatePreview(data.image_url || '');
       document.getElementById('p-order').value = data.display_order || '';
       document.getElementById('p-featured').checked = data.featured || false;
       document.getElementById('form-mode-label').textContent = 'Editing: ' + data.title;
@@ -568,12 +657,14 @@
         document.getElementById(id).value = '';
       });
       document.getElementById('p-featured').checked = false;
+      document.getElementById('p-image-file').value = '';
+      updatePreview('');
       document.getElementById('form-mode-label').textContent = 'Add a new project';
       document.getElementById('cancel-edit-btn').style.display = 'none';
     }
 
     async function deleteProject(id, title) {
-      if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
+      if (!confirm('Delete "' + title + '"? This cannot be undone.')) return;
       await sb.from('projects').delete().eq('id', id);
       loadAdminProjects();
     }

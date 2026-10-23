@@ -5,20 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aremu Success Olamiposi — Frontend Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/png" href="image/favicon.png"  class="favicon">
-  </head>
+  <link rel="icon" type="image/png" href="image/favicon.svg" class="favicon">
+</head>
 <body>
- 
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursor-ring"></div>
- 
+
+  <div id="progress"></div>
+
   <nav id="navbar">
-    <a href="#hero" class="nav-logo">AS<span>.</span></a>
+    <a href="#hero" class="nav-logo" aria-label="Home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <line x1="20" y1="3.5" x2="20" y2="7" stroke="#2fb5a3" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="20" cy="2.8" r="1.6" fill="#7fd3c5" />
+        <rect x="11" y="7" width="18" height="13" rx="4.5" fill="#0d1f1b" stroke="#2fb5a3" stroke-opacity="0.8" stroke-width="1.4" />
+        <rect class="bot-eye" x="15" y="11" width="3" height="5" rx="1.5" fill="#7fd3c5" />
+        <rect class="bot-eye" x="22" y="11" width="3" height="5" rx="1.5" fill="#7fd3c5" />
+        <rect x="7" y="22" width="26" height="13" rx="2.5" fill="#0a1a17" stroke="#2fb5a3" stroke-opacity="0.8" stroke-width="1.4" />
+        <rect class="code-line" x="10.5" y="25.5" width="9" height="1.8" rx="0.9" fill="#2fb5a3" />
+        <rect class="code-line" x="13" y="29" width="13" height="1.8" rx="0.9" fill="#7fd3c5" style="animation-delay:0.5s" />
+        <rect x="4" y="35.6" width="32" height="2.4" rx="1.2" fill="#0f4a43" stroke="#2fb5a3" stroke-opacity="0.6" stroke-width="1" />
+      </svg>
+    </a>
     <ul class="nav-links" id="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#process">Process</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -27,118 +40,286 @@
       <span></span><span></span><span></span>
     </div>
   </nav>
- 
+
   <!-- HERO -->
   <section id="hero">
-    <div class="hero-grid"></div>
-    <div class="hero-glow"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
     <div class="hero-content">
-      <div class="hero-tag">Available for freelance work</div>
-      <h1 class="hero-name">
-        Aremu<br>
-        Success <span class="accent">Olamiposi</span>
-      </h1>
-      <p class="hero-title" id="hero-title">Frontend Developer</p>
-      <p class="hero-bio" id="hero-bio">Bringing your vision into reality.</p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary">View my work</a>
-        <a href="#contact" class="btn-secondary">Get in touch</a>
+      <div class="hero-text">
+        <h1 class="hero-name">
+          Aremu<br>
+          Success Olamiposi
+        </h1>
+        <p class="hero-title" id="hero-title">Frontend Developer</p>
+        <p class="hero-bio" id="hero-bio">Bringing your vision into reality.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">View my work</a>
+          <a href="#contact" class="btn-secondary">Get in touch</a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://github.com/OLUWADAMOLAMIPOSI" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.929.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.216.69.825.57C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/aremu-success-4b52612b4" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="mailto:successweb49@gmail.com" class="social-btn" aria-label="Email">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="bot" viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="botGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#2fb5a3" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#2fb5a3" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="180" r="170" fill="url(#botGlow)" />
+          <ellipse cx="200" cy="352" rx="150" ry="12" fill="#2fb5a3" fill-opacity="0.1" />
+
+          <text class="sym" x="326" y="120" fill="#2fb5a3" font-size="22" font-family="ui-monospace, Menlo, monospace">&lt;/&gt;</text>
+          <text class="sym" x="36" y="150" fill="#34b3b9" font-size="22" font-family="ui-monospace, Menlo, monospace" style="animation-delay:-2s">{ }</text>
+          <text class="sym" x="342" y="250" fill="#5fcfa0" font-size="22" font-family="ui-monospace, Menlo, monospace" style="animation-delay:-4s">( )</text>
+
+          <g class="bot-arm l">
+            <path d="M165 160 Q128 188 150 232" stroke="#145048" stroke-width="12" stroke-linecap="round" fill="none" />
+          </g>
+          <g class="bot-arm r">
+            <path d="M235 160 Q272 188 250 232" stroke="#145048" stroke-width="12" stroke-linecap="round" fill="none" />
+          </g>
+
+          <rect x="188" y="130" width="24" height="12" fill="#0d1f1b" />
+          <rect x="158" y="138" width="84" height="70" rx="22" fill="#0f4a43" stroke="#2fb5a3" stroke-opacity="0.4" stroke-width="2" />
+          <circle class="core-light" cx="200" cy="165" r="6" fill="#5fcfa0" />
+
+          <g class="bot-head">
+            <line x1="200" y1="44" x2="200" y2="22" stroke="#2fb5a3" stroke-width="4" stroke-linecap="round" />
+            <circle class="ant-dot" cx="200" cy="16" r="7" fill="#7fd3c5" />
+            <rect x="124" y="74" width="14" height="32" rx="7" fill="#0f4a43" />
+            <rect x="262" y="74" width="14" height="32" rx="7" fill="#0f4a43" />
+            <rect x="138" y="44" width="124" height="92" rx="28" fill="#0d1f1b" stroke="#2fb5a3" stroke-opacity="0.5" stroke-width="2" />
+            <rect x="152" y="58" width="96" height="64" rx="18" fill="#04110f" />
+            <rect class="bot-eye" x="170" y="78" width="14" height="20" rx="7" fill="#7fd3c5" />
+            <rect class="bot-eye" x="216" y="78" width="14" height="20" rx="7" fill="#7fd3c5" />
+            <path d="M188 108 Q200 116 212 108" stroke="#2fb5a3" stroke-width="3" stroke-linecap="round" fill="none" />
+          </g>
+
+          <rect x="92" y="206" width="216" height="122" rx="12" fill="#0a1a17" stroke="#2fb5a3" stroke-opacity="0.5" stroke-width="2" />
+          <rect x="102" y="216" width="196" height="102" rx="6" fill="#04110f" />
+          <circle cx="114" cy="226" r="3" fill="#145048" />
+          <circle cx="126" cy="226" r="3" fill="#2a8f82" />
+          <circle cx="138" cy="226" r="3" fill="#5fcfa0" />
+          <rect class="code-line" x="112" y="240" width="60" height="6" rx="3" fill="#2fb5a3" style="animation-delay:0s" />
+          <rect class="code-line" x="124" y="254" width="90" height="6" rx="3" fill="#7fd3c5" fill-opacity="0.8" style="animation-delay:0.4s" />
+          <rect class="code-line" x="124" y="268" width="50" height="6" rx="3" fill="#34b3b9" style="animation-delay:0.8s" />
+          <rect class="code-line" x="136" y="282" width="100" height="6" rx="3" fill="#5fcfa0" fill-opacity="0.8" style="animation-delay:1.2s" />
+          <rect class="code-line" x="124" y="296" width="70" height="6" rx="3" fill="#2fb5a3" style="animation-delay:1.6s" />
+          <rect class="code-line" x="112" y="308" width="36" height="6" rx="3" fill="#7fd3c5" style="animation-delay:2s" />
+          <rect class="code-cursor" x="154" y="306" width="6" height="10" fill="#7fd3c5" />
+          <rect x="70" y="328" width="260" height="14" rx="7" fill="#0f4a43" stroke="#2fb5a3" stroke-opacity="0.5" stroke-width="2" />
+          <rect x="170" y="328" width="60" height="5" rx="2.5" fill="#0a1a17" />
+        </svg>
       </div>
     </div>
-    <div class="hero-scroll">
-      <div class="scroll-line"></div>
-      scroll
-    </div>
   </section>
- 
+
   <!-- ABOUT -->
   <section id="about">
     <div class="section-inner">
-      <div class="reveal">
+      <div class="reveal section-head">
         <p class="section-label">About me</p>
         <h2 class="section-title">Who I am</h2>
-        <div class="section-line"></div>
       </div>
       <div class="about-grid">
         <div class="about-text reveal">
           <p id="about-bio">Bringing your vision into reality. I'm a frontend developer who cares deeply about the details — clean code, smooth interactions, and interfaces that feel natural to use.</p>
           <p>I work with modern tools and love the challenge of turning a design or idea into something real and functional on the web.</p>
           <br>
-          <a href="mailto:successweb49@gmail.com" class="btn-primary" style="display:inline-block; font-size:0.9rem;">Email me</a>
+          <a href="mailto:successweb49@gmail.com" class="btn-primary">Email me</a>
         </div>
-        <div class="about-stats reveal">
+        <div class="about-stats reveal" style="--d:0.15s">
           <div class="stat-card">
-            <div class="stat-num" id="projects-count">2+</div>
+            <div class="stat-num" id="projects-count" data-target="0">&ndash;</div>
             <div class="stat-label">Projects completed</div>
           </div>
           <div class="stat-card">
-            <div class="stat-num">7+</div>
-            <div class="stat-label">Technologies mastered</div>
+            <div class="stat-num" id="skills-count" data-target="7">7+</div>
+            <div class="stat-label">Technologies used</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-num">100%</div>
-            <div class="stat-label">Commitment to quality</div>
+        </div>
+      </div>
+
+      <div class="about-details">
+        <div class="detail-card reveal">
+          <div class="detail-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-.4-.4-2.1z"/></svg>
           </div>
-          <div class="stat-card">
-            <div class="stat-num">0</div>
-            <div class="stat-label">Missed deadlines</div>
+          <h3>Tools I use</h3>
+          <p>The stack I reach for when I build.</p>
+          <div class="tool-group">
+            <span class="tool-label">Front end</span>
+            <div class="tool-chips"><span class="tool-chip">HTML</span><span class="tool-chip">CSS</span><span class="tool-chip">JavaScript</span><span class="tool-chip">React</span><span class="tool-chip">Next.js</span><span class="tool-chip">Tailwind CSS</span></div>
           </div>
+          <div class="tool-group">
+            <span class="tool-label">Back end and workflow</span>
+            <div class="tool-chips"><span class="tool-chip">Node.js</span><span class="tool-chip">Supabase</span><span class="tool-chip">Git</span><span class="tool-chip">GitHub</span></div>
+          </div>
+        </div>
+
+        <div class="detail-card reveal" style="--d:0.1s">
+          <div class="detail-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>Attention to detail</h3>
+          <p>The small things are what make a site feel finished.</p>
+          <ul class="detail-list">
+            <li>Spacing, alignment and type kept consistent from the first section to the last.</li>
+            <li>Hover, focus and loading states handled, not left as an afterthought.</li>
+            <li>Every page checked on small screens before it is called done.</li>
+            <li>Empty and error states planned so nothing looks broken.</li>
+          </ul>
+        </div>
+
+        <div class="detail-card reveal" style="--d:0.2s">
+          <div class="detail-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg>
+          </div>
+          <h3>Where it started</h3>
+          <p>I did not begin with code.</p>
+          <ul class="timeline">
+            <li><strong>Drag and drop builders</strong><span>My first step into the web: putting pages together visually and learning how a site is structured.</span></li>
+            <li><strong>Learning to code</strong><span>I moved on to HTML, CSS and JavaScript so I could build exactly what I had in mind.</span></li>
+            <li><strong>Building with modern tools</strong><span>React, Next.js, Tailwind and Supabase for complete, working projects.</span></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
- 
+
   <!-- SKILLS -->
   <section id="skills">
     <div class="section-inner">
-      <div class="reveal">
+      <div class="reveal section-head">
         <p class="section-label">What I use</p>
-        <h2 class="section-title">Skills & tools</h2>
-        <div class="section-line"></div>
+        <h2 class="section-title">Skills &amp; tools</h2>
       </div>
-      <div class="skills-grid reveal" id="skills-grid">
+      <div id="skills-grid">
         <!-- populated from Supabase -->
       </div>
     </div>
   </section>
- 
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="section-inner">
+      <div class="reveal section-head">
+        <p class="section-label">How I work</p>
+        <h2 class="section-title">My process</h2>
+      </div>
+      <div class="process-wrap" id="process-wrap">
+        <svg class="process-path" viewBox="0 0 1000 1130" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 290 150 C 500 150, 550 270, 710 270 C 850 270, 500 350, 290 450 C 290 600, 550 720, 750 720 C 950 720, 500 800, 290 850" />
+        </svg>
+
+        <div class="pin-card pos-1 theme-teal reveal">
+          <div class="pin-outer">
+            <svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3a1 1 0 0 1 .117 1.993l-.117 .007v4.764l1.894 3.789a1 1 0 0 1 .1 .331l.006 .116v2a1 1 0 0 1 -.883 .993l-.117 .007h-4v4a1 1 0 0 1 -1.993 .117l-.007 -.117v-4h-4a1 1 0 0 1 -.993 -.883l-.007 -.117v-2a1 1 0 0 1 .06 -.34l.046 -.107l1.894 -3.791v-4.762a1 1 0 0 1 -.117 -1.993l.117 -.007h8z"/></svg>
+            <div class="pin-inner">
+              <span class="pin-num">01</span>
+              <h3 class="pin-title">Discovery</h3>
+              <p class="pin-desc">We talk through your goals, your audience and what the site needs to achieve before any code is written.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pin-card pos-2 theme-sea reveal" style="--d:0.1s">
+          <div class="pin-outer">
+            <svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3a1 1 0 0 1 .117 1.993l-.117 .007v4.764l1.894 3.789a1 1 0 0 1 .1 .331l.006 .116v2a1 1 0 0 1 -.883 .993l-.117 .007h-4v4a1 1 0 0 1 -1.993 .117l-.007 -.117v-4h-4a1 1 0 0 1 -.993 -.883l-.007 -.117v-2a1 1 0 0 1 .06 -.34l.046 -.107l1.894 -3.791v-4.762a1 1 0 0 1 -.117 -1.993l.117 -.007h8z"/></svg>
+            <div class="pin-inner">
+              <span class="pin-num">02</span>
+              <h3 class="pin-title">Design</h3>
+              <p class="pin-desc">Layout, type and color are settled first, so you can see the direction and react to it early.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pin-card pos-3 theme-mint reveal">
+          <div class="pin-outer">
+            <svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3a1 1 0 0 1 .117 1.993l-.117 .007v4.764l1.894 3.789a1 1 0 0 1 .1 .331l.006 .116v2a1 1 0 0 1 -.883 .993l-.117 .007h-4v4a1 1 0 0 1 -1.993 .117l-.007 -.117v-4h-4a1 1 0 0 1 -.993 -.883l-.007 -.117v-2a1 1 0 0 1 .06 -.34l.046 -.107l1.894 -3.791v-4.762a1 1 0 0 1 -.117 -1.993l.117 -.007h8z"/></svg>
+            <div class="pin-inner">
+              <span class="pin-num">03</span>
+              <h3 class="pin-title">Build</h3>
+              <p class="pin-desc">Clean, responsive code with a real backend where it is needed, shared with you as it comes together.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pin-card pos-4 theme-teal reveal" style="--d:0.1s">
+          <div class="pin-outer">
+            <svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3a1 1 0 0 1 .117 1.993l-.117 .007v4.764l1.894 3.789a1 1 0 0 1 .1 .331l.006 .116v2a1 1 0 0 1 -.883 .993l-.117 .007h-4v4a1 1 0 0 1 -1.993 .117l-.007 -.117v-4h-4a1 1 0 0 1 -.993 -.883l-.007 -.117v-2a1 1 0 0 1 .06 -.34l.046 -.107l1.894 -3.791v-4.762a1 1 0 0 1 -.117 -1.993l.117 -.007h8z"/></svg>
+            <div class="pin-inner">
+              <span class="pin-num">04</span>
+              <h3 class="pin-title">Test</h3>
+              <p class="pin-desc">Every page is checked on phones, tablets and desktops, and across the main browsers.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pin-card pos-5 theme-sea reveal">
+          <div class="pin-outer">
+            <svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3a1 1 0 0 1 .117 1.993l-.117 .007v4.764l1.894 3.789a1 1 0 0 1 .1 .331l.006 .116v2a1 1 0 0 1 -.883 .993l-.117 .007h-4v4a1 1 0 0 1 -1.993 .117l-.007 -.117v-4h-4a1 1 0 0 1 -.993 -.883l-.007 -.117v-2a1 1 0 0 1 .06 -.34l.046 -.107l1.894 -3.791v-4.762a1 1 0 0 1 -.117 -1.993l.117 -.007h8z"/></svg>
+            <div class="pin-inner">
+              <span class="pin-num">05</span>
+              <h3 class="pin-title">Launch</h3>
+              <p class="pin-desc">The site goes live, and I stay around to fix and adjust whatever comes up afterwards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- PROJECTS -->
   <section id="projects">
     <div class="section-inner">
-      <div class="reveal">
+      <div class="reveal section-head">
         <p class="section-label">My work</p>
         <h2 class="section-title">Projects</h2>
-        <div class="section-line"></div>
       </div>
       <div class="projects-grid" id="projects-grid">
         <div class="projects-empty">Loading projects...</div>
       </div>
     </div>
   </section>
- 
+
   <!-- CONTACT -->
   <section id="contact">
     <div class="section-inner">
-      <div class="reveal">
+      <div class="reveal section-head">
         <p class="section-label">Get in touch</p>
         <h2 class="section-title">Let's work together</h2>
-        <div class="section-line"></div>
       </div>
       <div class="contact-grid">
         <div class="reveal">
           <p class="contact-intro">Have a project in mind or want to collaborate? I'm open to freelance work and exciting opportunities. Send me a message and I'll get back to you.</p>
           <div class="contact-links">
             <a href="mailto:successweb49@gmail.com" class="contact-link">
-              <div class="contact-link-icon">✉</div>
+              <div class="contact-link-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              </div>
               successweb49@gmail.com
             </a>
-            <a href="https://github.com/OLUWADAMOLAMIPOSI" target="_blank" class="contact-link">
+            <a href="https://github.com/OLUWADAMOLAMIPOSI" target="_blank" rel="noopener" class="contact-link">
               <div class="contact-link-icon">
                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.929.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.216.69.825.57C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/></svg>
               </div>
               github.com/OLUWADAMOLAMIPOSI
             </a>
-            <a href="https://www.linkedin.com/in/aremu-success-4b52612b4" target="_blank" class="contact-link">
+            <a href="https://www.linkedin.com/in/aremu-success-4b52612b4" target="_blank" rel="noopener" class="contact-link">
               <div class="contact-link-icon">
                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
               </div>
@@ -146,7 +327,7 @@
             </a>
           </div>
         </div>
-        <div class="reveal">
+        <div class="reveal" style="--d:0.15s">
           <form class="contact-form" id="contact-form">
             <div class="form-group">
               <label for="cf-name">Your name</label>
@@ -167,66 +348,197 @@
       </div>
     </div>
   </section>
- 
-  <footer>
-    <p>Built by <span>Aremu Success Olamiposi</span> — &copy; <span id="year"></span></p>
+
+  <!-- WAVE FOOTER -->
+  <footer class="site-footer">
+    <div class="wave-layer back" aria-hidden="true">
+      <svg viewBox="0 0 1800 500" preserveAspectRatio="none"><path d="M0 250C200 150 400 50 600 100C800 150 1000 350 1200 300C1400 250 1600 150 1800 250V500H0V250Z" fill="rgba(47,181,163,0.06)"/></svg>
+      <svg viewBox="0 0 1800 500" preserveAspectRatio="none"><path d="M0 250C200 150 400 50 600 100C800 150 1000 350 1200 300C1400 250 1600 150 1800 250V500H0V250Z" fill="rgba(47,181,163,0.06)"/></svg>
+    </div>
+    <div class="wave-layer" aria-hidden="true">
+      <svg viewBox="0 0 1800 500" preserveAspectRatio="none"><path d="M0 250C200 200 400 100 600 150C800 200 1000 350 1200 300C1400 250 1600 200 1800 250V500H0V250Z" fill="rgba(15,74,67,0.35)"/></svg>
+      <svg viewBox="0 0 1800 500" preserveAspectRatio="none"><path d="M0 250C200 200 400 100 600 150C800 200 1000 350 1200 300C1400 250 1600 200 1800 250V500H0V250Z" fill="rgba(15,74,67,0.35)"/></svg>
+    </div>
+
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <h2>Stay connected</h2>
+          <form class="footer-form" id="footer-form">
+            <div class="form-group">
+              <label for="ft-email">Email</label>
+              <input type="email" id="ft-email" placeholder="Enter your email" required />
+            </div>
+            <button type="submit" class="form-submit">Keep me posted</button>
+            <p class="form-msg" id="ft-msg"></p>
+          </form>
+        </div>
+        <div>
+          <h3>Quick links</h3>
+          <nav class="footer-nav">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#process">Process</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+        <div>
+          <h3>Contact me</h3>
+          <address class="footer-address">
+            <p>Nigeria</p>
+            <p><a href="mailto:successweb49@gmail.com">successweb49@gmail.com</a></p>
+            <p>Open to freelance work</p>
+          </address>
+        </div>
+        <div>
+          <h3>Follow me</h3>
+          <div class="footer-socials">
+            <a href="https://github.com/OLUWADAMOLAMIPOSI" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.929.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.216.69.825.57C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/aremu-success-4b52612b4" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="mailto:successweb49@gmail.com" class="social-btn" aria-label="Email">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Built by <span>Aremu Success Olamiposi</span> — &copy; <span id="year"></span></p>
+      </div>
+    </div>
   </footer>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const SUPABASE_URL = 'https://rnceebluohafflzpzijm.supabase.co';
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJuY2VlYmx1b2hhZmZsenB6aWptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4OTA0MjIsImV4cCI6MjA5NDQ2NjQyMn0.QVAhHSfMd3i3aGsvPpYhOqE5d8TaZ-g9oGKWqf77V8w';
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
- 
-    // cursor
-    const cursor = document.getElementById('cursor');
-    const ring = document.getElementById('cursor-ring');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-    function animateCursor() {
-      cursor.style.left = mx + 'px';
-      cursor.style.top = my + 'px';
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      ring.style.left = rx + 'px';
-      ring.style.top = ry + 'px';
-      requestAnimationFrame(animateCursor);
+
+    const DEFAULT_SKILLS = ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS', 'Node.js', 'Supabase', 'Git'];
+
+    function esc(value) {
+      const d = document.createElement('div');
+      d.textContent = value == null ? '' : String(value);
+      return d.innerHTML.replace(/"/g, '&quot;');
     }
-    animateCursor();
-    document.querySelectorAll('a, button, .project-card, .skill-tag').forEach(el => {
-      el.addEventListener('mouseenter', () => { ring.style.width = '56px'; ring.style.height = '56px'; });
-      el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; });
-    });
- 
+
+    // scroll progress + navbar state
+    const progress = document.getElementById('progress');
+    const navbar = document.getElementById('navbar');
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+      navbar.classList.toggle('scrolled', window.scrollY > 30);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
     // mobile nav
+    const navLinks = document.getElementById('nav-links');
     document.getElementById('hamburger').addEventListener('click', () => {
-      document.getElementById('nav-links').classList.toggle('open');
+      navLinks.classList.toggle('open');
     });
- 
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // active link while scrolling
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.querySelectorAll('a').forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+
     // year
     document.getElementById('year').textContent = new Date().getFullYear();
- 
-    // scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
+
+    // reveal on scroll
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
     }, { threshold: 0.12 });
-    reveals.forEach(r => observer.observe(r));
- 
+    function watch(el) { observer.observe(el); }
+    document.querySelectorAll('.reveal').forEach(watch);
+
+    // count up when stats are visible
+    function runCount(el) {
+      if (el.dataset.done || !el.dataset.seen || !parseInt(el.dataset.target, 10)) return;
+      el.dataset.done = '1';
+      const target = parseInt(el.dataset.target, 10) || 0;
+      const start = performance.now();
+      const duration = 1100;
+      function tick(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(target * eased) + '+';
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    const countObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.dataset.seen = '1';
+          runCount(e.target);
+          countObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-num').forEach(el => countObserver.observe(el));
+    function setCount(id, n) {
+      const el = document.getElementById(id);
+      el.dataset.target = n;
+      el.dataset.done = '';
+      if (!el.dataset.seen) { el.textContent = n + '+'; }
+      runCount(el);
+    }
+
+    // skills marquee (two rows moving in opposite directions)
+    function buildSkills(list) {
+      const items = list.slice();
+      while (items.length < 10) items.push(...list);
+      const make = arr => {
+        const html = arr.map(s => `<div class="skill-tag">${esc(s)}</div>`).join('');
+        return html + html;
+      };
+      const second = items.slice().reverse();
+      document.getElementById('skills-grid').innerHTML =
+        `<div class="marquee reveal"><div class="marquee-track">${make(items)}</div></div>` +
+        `<div class="marquee reverse reveal"><div class="marquee-track">${make(second)}</div></div>`;
+      document.querySelectorAll('#skills-grid .reveal').forEach(watch);
+    }
+    buildSkills(DEFAULT_SKILLS);
+    setCount('skills-count', DEFAULT_SKILLS.length);
+
     // load profile
     async function loadProfile() {
       const { data } = await sb.from('profile').select('*').eq('id', 1).single();
       if (!data) return;
       if (data.bio) {
         document.getElementById('hero-bio').textContent = data.bio;
-        document.getElementById('about-bio').textContent = data.bio + ' I\'m a frontend developer who cares deeply about the details — clean code, smooth interactions, and interfaces that feel natural to use.';
+        document.getElementById('about-bio').textContent = data.bio + " I'm a frontend developer who cares deeply about the details — clean code, smooth interactions, and interfaces that feel natural to use.";
       }
       if (data.title) document.getElementById('hero-title').textContent = data.title;
       if (data.skills && data.skills.length) {
-        const grid = document.getElementById('skills-grid');
-        grid.innerHTML = data.skills.map(s => `<div class="skill-tag">${s}</div>`).join('');
+        buildSkills(data.skills);
+        setCount('skills-count', data.skills.length);
       }
     }
- 
+
     // load projects
     async function loadProjects() {
       const grid = document.getElementById('projects-grid');
@@ -235,32 +547,33 @@
         grid.innerHTML = '<div class="projects-empty">No projects yet — check back soon.</div>';
         return;
       }
-      document.getElementById('projects-count').textContent = data.length + '+';
-      grid.innerHTML = data.map(p => {
-        const initials = p.title.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 3);
+      setCount('projects-count', data.length);
+      grid.innerHTML = data.map((p, i) => {
+        const initials = (p.title || '').split(' ').map(w => w[0] || '').join('').toUpperCase().slice(0, 3);
         const imageHtml = p.image_url
-          ? `<img src="${p.image_url}" alt="${p.title}" />`
-          : `<div class="project-image-placeholder">${initials}</div>`;
-        const tags = (p.tags || []).map(t => `<span class="project-tag">${t}</span>`).join('');
-        const liveBtn = p.live_url ? `<a href="${p.live_url}" target="_blank" class="project-link live">Live site ↗</a>` : '';
-        const ghBtn = p.github_url ? `<a href="${p.github_url}" target="_blank" class="project-link github">GitHub</a>` : '';
+          ? `<img src="${esc(p.image_url)}" alt="${esc(p.title)}" />`
+          : `<div class="project-image-placeholder">${esc(initials)}</div>`;
+        const tags = (p.tags || []).map(t => `<span class="project-tag">${esc(t)}</span>`).join('');
+        const liveBtn = p.live_url ? `<a href="${esc(p.live_url)}" target="_blank" rel="noopener" class="project-link live">Live site</a>` : '';
+        const ghBtn = p.github_url ? `<a href="${esc(p.github_url)}" target="_blank" rel="noopener" class="project-link github">GitHub</a>` : '';
         const badge = p.featured ? '<div class="featured-badge">Featured</div>' : '';
         return `
-          <div class="project-card ${p.featured ? 'featured' : ''}">
+          <div class="project-card reveal ${p.featured ? 'featured' : ''}" style="--d:${(i % 3) * 0.1}s">
             ${badge}
             <div class="project-image">${imageHtml}</div>
             <div class="project-body">
-              <h3 class="project-title">${p.title}</h3>
-              <p class="project-desc">${p.description || ''}</p>
+              <h3 class="project-title">${esc(p.title)}</h3>
+              <p class="project-desc">${esc(p.description || '')}</p>
               <div class="project-tags">${tags}</div>
               <div class="project-links">${liveBtn}${ghBtn}</div>
             </div>
           </div>`;
       }).join('');
+      grid.querySelectorAll('.reveal').forEach(watch);
     }
- 
+
     // contact form — opens mail client
-    document.getElementById('contact-form').addEventListener('submit', function(e) {
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
       e.preventDefault();
       const name = document.getElementById('cf-name').value;
       const email = document.getElementById('cf-email').value;
@@ -271,7 +584,17 @@
       document.getElementById('form-msg').textContent = 'Opening your mail client...';
       document.getElementById('form-msg').className = 'form-msg success';
     });
- 
+
+    // footer form — opens mail client
+    document.getElementById('footer-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('ft-email').value;
+      const subject = encodeURIComponent('Keep me posted');
+      const body = encodeURIComponent(`Please keep me updated. My email is ${email}`);
+      window.location.href = `mailto:successweb49@gmail.com?subject=${subject}&body=${body}`;
+      document.getElementById('ft-msg').textContent = 'Opening your mail client...';
+    });
+
     loadProfile();
     loadProjects();
   </script>
